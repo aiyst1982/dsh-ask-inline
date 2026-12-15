@@ -1,0 +1,43 @@
+{
+  "name": "@aiyst1982/dsh-ask-inline",
+  "version": "1.0.0",
+  "description": "ask_inline: ask the user for confidential input in a pop-up dialog instead of a workspace file.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "ask-user",
+    "secrets"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aiyst1982/dsh-ask-inline.git"
+  },
+  "homepage": "https://github.com/aiyst1982/dsh-ask-inline#readme",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

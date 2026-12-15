@@ -1,6 +1,0 @@
-{
-  "meta": {
-    "title": "在所有预设中启用弹窗输入",
-    "description": "把 ask_inline 工具加入 standard、ptc、minimal、cordis、chat 五个预设，新开任一会话都可用弹窗询问密钥、密码、令牌等内容。需同时安装「弹窗输入敏感内容」插件；本 bundle 只负责把工具接进预设。"
-  }
-}

@@ -2,14 +2,7 @@
 
 English | [中文](README.zh-CN.md)
 
-A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) plugin that lets an agent ask for confidential input — API keys, passwords, tokens, account ids, connection strings — in a pop-up dialog over the conversation, instead of asking you to save the value into a workspace file.
-
-This repository holds two local bundles that work together:
-
-| Directory | Package | Role |
-| --- | --- | --- |
-| [`ask-inline/`](ask-inline) | `@local/dsh-ask-inline` | The tool bundle. Registers the `ask_inline` tool on the shipped question-dialog seam. |
-| [`ask-inline-preset/`](ask-inline-preset) | `@local/dsh-ask-inline-preset` | Preset wiring. Adds an `ask-inline-tool` row to the shipped agent presets (`standard`, `ptc`, `minimal`, `cordis`, `chat`). |
+A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) plugin that lets an agent ask for confidential input — API keys, passwords, tokens, account ids, connection strings — in a pop-up dialog over the conversation instead of asking you to save the value into a workspace file.
 
 ## What it does
 
@@ -20,34 +13,30 @@ This repository holds two local bundles that work together:
 
 ## Requirements
 
-- DeepSeek Harness 0.3.0-rc.2 (the tool schema is the 0.3 JSON Schema form; verified on 0.3.0-rc.2).
+- DeepSeek Harness 0.3.0-rc.2 or a later 0.3.x (the tool parameters use the 0.3 JSON Schema form).
 - No npm dependencies: the plugin is plain ESM with Node built-ins only.
 
 ## Install
 
-Local bundles are installed by linking their directories into your profile. Clone the repository, then from its root:
+From npm:
 
 ```sh
-# POSIX shell
-dsh plugin --profile desktop add "@local/dsh-ask-inline@link:$(pwd)/ask-inline"
-dsh plugin --profile desktop add "@local/dsh-ask-inline-preset@link:$(pwd)/ask-inline-preset"
+dsh plugin --profile desktop add @aiyst1982/dsh-ask-inline
 ```
 
-```powershell
-# PowerShell — forward slashes work in the link: spec
-$repo = (Get-Location).Path -replace '\\','/'
-dsh plugin --profile desktop add "@local/dsh-ask-inline@link:$repo/ask-inline"
-dsh plugin --profile desktop add "@local/dsh-ask-inline-preset@link:$repo/ask-inline-preset"
+From GitHub:
+
+```sh
+dsh plugin --profile desktop add github:aiyst1982/dsh-ask-inline
 ```
 
-If `dsh` is not on PATH, run it as `pnpm dsh plugin ...` or through the app's own runtime.
+From a local checkout (linked):
 
-Then check the profile's `package.json`:
+```sh
+dsh plugin --profile desktop add "@aiyst1982/dsh-ask-inline@link:/absolute/path/to/dsh-ask-inline"
+```
 
-- `@local/dsh-ask-inline` must be in `dependencies` and **not** in `dsh.profile.bundles` — the tool is loaded by the preset rows, not as a host bundle. Remove it from `bundles` if `plugin add` put it there.
-- `@local/dsh-ask-inline-preset` must be in both `dependencies` and `dsh.profile.bundles`.
-
-Restart DeepSeek Harness and start a new session; `ask_inline` should be offered in the tool list.
+The bundle registers the tool at the host scope, so `ask_inline` is offered in every session and every agent preset. Restart DeepSeek Harness (or open a new session) after installing.
 
 ## Usage
 
@@ -80,10 +69,6 @@ Result:
 - `store_as` rewrites the `refs:` block of `~/.dsh/.credentials.yaml`; the plugin refuses the write when the result would not read back as the value typed.
 - The shipped dialog shows what you type as you type it; `secret` keeps the value out of the transcript, it does not mask the input box.
 - A subagent cannot ask the user — `userQuestions` rejects delegated callers; collect values in the root turn.
-
-## DSH upgrades
-
-[`ask-inline-preset/cordis.patch.yml`](ask-inline-preset/cordis.patch.yml) restates the shipped presets from DSH 0.3.0-rc.2 in full, because a preset override replaces the whole `config`. After a DSH upgrade, re-copy the shipped preset files from `@deepseek-ai/dsh-web-app/presets/` and re-add the `ask-inline-tool` row, following the comments in that file.
 
 ## Licence
 

@@ -4,13 +4,6 @@
 
 一个 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 插件：让 agent 在对话上方的弹窗里询问敏感信息——API 密钥、密码、令牌、账号 id、连接串等，不必让你把值先写进工作区文件。
 
-仓库里有两个配合使用的本地 bundle：
-
-| 目录 | 包名 | 作用 |
-| --- | --- | --- |
-| [`ask-inline/`](ask-inline) | `@local/dsh-ask-inline` | 工具包。在 DSH 现有的提问弹窗 seam 上注册 `ask_inline` 工具。 |
-| [`ask-inline-preset/`](ask-inline-preset) | `@local/dsh-ask-inline-preset` | 预设接线。给随 DSH 发布的 agent 预设（`standard`、`ptc`、`minimal`、`cordis`、`chat`）加上 `ask-inline-tool` 一行。 |
-
 ## 做什么
 
 - **弹窗输入** — agent 调用 `ask_inline`，问题面板在输入框上方弹出，和内置的 `ask_user_question` 一样。用户输入的内容作为工具结果返回给 agent。
@@ -20,34 +13,30 @@
 
 ## 要求
 
-- DeepSeek Harness 0.3.0-rc.2（工具 schema 使用 0.3 的 JSON Schema 形式，已在 0.3.0-rc.2 验证）。
+- DeepSeek Harness 0.3.0-rc.2 或更新的 0.3.x（工具参数使用 0.3 的 JSON Schema 形式）。
 - 无 npm 依赖：插件是纯 ESM，只用 Node 内置模块。
 
 ## 安装
 
-本地 bundle 通过把目录链接进 profile 来安装。克隆仓库后，在仓库根目录执行：
+从 npm：
 
 ```sh
-# POSIX shell
-dsh plugin --profile desktop add "@local/dsh-ask-inline@link:$(pwd)/ask-inline"
-dsh plugin --profile desktop add "@local/dsh-ask-inline-preset@link:$(pwd)/ask-inline-preset"
+dsh plugin --profile desktop add @aiyst1982/dsh-ask-inline
 ```
 
-```powershell
-# PowerShell —— link: 里面用正斜杠
-$repo = (Get-Location).Path -replace '\\','/'
-dsh plugin --profile desktop add "@local/dsh-ask-inline@link:$repo/ask-inline"
-dsh plugin --profile desktop add "@local/dsh-ask-inline-preset@link:$repo/ask-inline-preset"
+从 GitHub：
+
+```sh
+dsh plugin --profile desktop add github:aiyst1982/dsh-ask-inline
 ```
 
-如果 PATH 里没有 `dsh`，用 `pnpm dsh plugin ...` 或改用应用自带的运行时执行。
+从本地克隆（link）：
 
-然后检查 profile 的 `package.json`：
+```sh
+dsh plugin --profile desktop add "@aiyst1982/dsh-ask-inline@link:/absolute/path/to/dsh-ask-inline"
+```
 
-- `@local/dsh-ask-inline` 要在 `dependencies` 里，但**不要**在 `dsh.profile.bundles` 里——工具是给预设行引用的，不是宿主 bundle。如果 `plugin add` 把它写进了 `bundles`，删掉那一项。
-- `@local/dsh-ask-inline-preset` 要同时在 `dependencies` 和 `dsh.profile.bundles` 里。
-
-重启 DeepSeek Harness 并新开一个会话，工具列表里应该就能看到 `ask_inline`。
+bundle 把工具注册在宿主作用域，所以每个会话、每个 agent 预设都能看到 `ask_inline`。安装后重启 DeepSeek Harness（或新开一个会话）。
 
 ## 用法
 
@@ -80,10 +69,6 @@ dsh plugin --profile desktop add "@local/dsh-ask-inline-preset@link:$repo/ask-in
 - `store_as` 会改写 `~/.dsh/.credentials.yaml` 的 `refs:` 块；如果写完后无法回读为同一个值，插件会拒绝写入。
 - 自带弹窗在输入时会明文显示；`secret` 只是把值挡在会话记录之外，不会遮住输入框。
 - 子 agent 不能向用户提问——`userQuestions` 会拒绝被委派的调用方；请在根会话里收集。
-
-## DSH 升级
-
-[`ask-inline-preset/cordis.patch.yml`](ask-inline-preset/cordis.patch.yml) 完整重述了 DSH 0.3.0-rc.2 随版本发布的预设（预设覆盖会替换整个 `config`）。DSH 升级后，需要从 `@deepseek-ai/dsh-web-app/presets/` 重新复制预设文件并重新加上 `ask-inline-tool` 一行，文件开头的注释里有说明。
 
 ## 许可证
 

@@ -1,0 +1,7 @@
+# Host row for the ask_inline tool and its user input dialog.
+#
+# Installed as a profile bundle, this registers ask_inline in the host scope,
+# so every agent scope (every preset) can see and call the tool.
+- insert:
+    - id: ask-inline
+      name: '@aiyst1982/dsh-ask-inline'

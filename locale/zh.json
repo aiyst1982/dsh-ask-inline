@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "弹窗输入敏感内容",
+    "description": "让 agent 在对话上方弹窗询问密钥、密码、令牌等私密内容，直接使用你输入的值，无需先写进工作区文件。安装本 bundle 后，每个会话都能使用 `ask_inline` 工具。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}
