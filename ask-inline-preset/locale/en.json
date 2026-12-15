@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Confidential input dialog in every preset",
+    "description": "Adds the ask_inline tool to the standard, ptc, minimal, cordis and chat agent presets, so any new session can ask for keys, passwords, and tokens in a dialog. Install the Confidential input dialog plugin as well; this bundle only wires the tool into the presets."
+  }
+}

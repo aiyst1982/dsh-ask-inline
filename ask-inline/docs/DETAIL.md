@@ -1,0 +1,1 @@
+![A pop-up dialog over the conversation asking for a masked value](preview.svg)

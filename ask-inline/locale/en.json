@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Confidential input dialog",
+    "description": "Lets the agent ask for keys, passwords, tokens, or other private values in a dialog over the conversation instead of a workspace file, and use what you type directly. Add it as the tool `ask_inline` in the agent preset you use.",
+    "detail": "docs/DETAIL.md"
+  }
+}

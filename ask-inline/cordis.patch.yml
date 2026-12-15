@@ -1,0 +1,4 @@
+# Host row for the ask_inline tool and its user input dialog.
+- insert:
+    - id: ask-inline
+      name: '@local/dsh-ask-inline'

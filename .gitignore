@@ -1,0 +1,10 @@
+# Local backups made while editing the plugins
+*.bak
+*.bak-*
+
+# Editor / OS noise
+node_modules/
+.pnpm-store/
+.DS_Store
+Thumbs.db
+*.log
