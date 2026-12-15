@@ -83,7 +83,7 @@ dsh plugin --profile desktop add "@local/dsh-ask-inline-preset@link:$repo/ask-in
 
 ## DSH 升级
 
-[`ask-inline-preset/cordis.patch.yml`](ask-inline-preset/cordis.patch.yml) 完整重述了 DSH 0.3.0-rc.2 的随版本发布的预设（预设覆盖会替换整个 `config`）。DSH 升级后，需要从 `@deepseek-ai/dsh-web-app/presets/` 重新复制预设文件并重新加上 `ask-inline-tool` 一行，文件开头的注释里有说明。
+[`ask-inline-preset/cordis.patch.yml`](ask-inline-preset/cordis.patch.yml) 完整重述了 DSH 0.3.0-rc.2 随版本发布的预设（预设覆盖会替换整个 `config`）。DSH 升级后，需要从 `@deepseek-ai/dsh-web-app/presets/` 重新复制预设文件并重新加上 `ask-inline-tool` 一行，文件开头的注释里有说明。
 
 ## 许可证
 
